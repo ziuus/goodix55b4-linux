@@ -5,12 +5,31 @@ sensor on Linux — the one used in many Lenovo IdeaPad, ThinkBook, Yoga and
 Legion laptops.
 
 Stock `libfprint` has no driver for this sensor, so `fprintd` reports
-*"No devices available"*. This repo automates the whole fix: a patched
-`libfprint` with the Milan matcher, one-time sensor provisioning, fingerprint
-enrollment, and PAM integration for login / lock screen / `sudo`.
+*"No devices available"*. This repo is a **one-command installer and PAM
+setup** around the existing community driver: it picks the right package for
+your distribution, provisions the sensor, enrolls a finger, and — the part
+most guides skip — wires fingerprint authentication into login, the lock
+screen and `sudo`, with password fallback.
 
 Tested on Arch Linux (Hyprland + SDDM). Prebuilt packages exist for Debian,
 Ubuntu and Fedora.
+
+## What this adds over the driver's README
+
+The [driver project](https://github.com/TheWeirdDev/libfprint-goodix55b4-milan)
+already documents manual installation, provisioning and troubleshooting.
+This repo exists to automate that and to cover what it does not:
+
+1. **PAM integration** — without it the driver works but `sudo`, SDDM and
+   `hyprlock` still ask for a password. This is the main gap.
+2. **One command** instead of selecting an asset, downloading, verifying,
+   installing, provisioning and enrolling by hand.
+3. **Provisioning dependencies per distribution**, not only Arch.
+4. **Reversible** — `uninstall.sh` restores the distro libfprint and removes
+   exactly the PAM line it added.
+
+It does not contain a driver. The driver is TheWeirdDev's work; see
+[Credits](#credits--license).
 
 ## Quick start
 
