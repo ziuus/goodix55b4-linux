@@ -1,5 +1,10 @@
 # goodix55b4-linux
 
+> **Archived.** The PAM setup this repo automated has been proposed upstream in
+> [TheWeirdDev/libfprint-goodix55b4-milan#11](https://github.com/TheWeirdDev/libfprint-goodix55b4-milan/pull/11).
+> Use the driver project's README for installation; the scripts here remain
+> readable as a reference (and still work as-is).
+
 Fingerprint login, unlock and `sudo` for the **Goodix `27c6:55b4` / `27c6:5584`**
 sensor on Linux — the one used in many Lenovo IdeaPad, ThinkBook, Yoga and
 Legion laptops.
